@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Ti ricordo io!</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:"Figtree",system-ui,sans-serif;color:#26215C;background:#fff;font-size:18px;line-height:1.65}
+  main{width:min(720px,100% - 48px);margin:64px auto 96px}
+  h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+  h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:24px;margin:40px 0 8px}
+  p,li{color:#4A4580}
+  a{color:#26215C}
+  .back{display:inline-block;margin-bottom:32px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">Torna a Ti ricordo io!</a>
+  <h1>Informativa sulla privacy</h1>
+  <p>Ultimo aggiornamento: 11 dicembre 2026</p>
+
+  <h2>Quali dati raccogliamo</h2>
+  <p>Per usare Ti ricordo io! non serve fornire nome, email o numero di telefono. Le scadenze che inserisci (nome, data, categoria, promemoria) sono salvate sul tuo telefono in un archivio cifrato e, se usi il gruppo famiglia, vengono condivise solo con i membri del gruppo.</p>
+
+  <h2>Foto dei documenti</h2>
+  <p>Quando fotografi un documento, il testo viene letto sul telefono: la foto non viene inviata a nessun server. La foto resta nell'app solo se scegli di salvarla, e in quel caso è cifrata e resta su quel telefono. La foto della carta di circolazione serve solo a leggere targa, data di immatricolazione, marca, modello e potenza: non viene mai salvata e i dati dell'intestatario non vengono letti.</p>
+
+  <h2>Copia automatica e gruppo famiglia</h2>
+  <p>Per non perdere le scadenze se cambi telefono o reinstalli l'app, l'app ne salva una copia cifrata sul nostro server (Cloudflare). La chiave per aprirla resta sul tuo telefono e nel tuo account Google (Block Store) o nel Portachiavi iCloud: il server conserva solo dati che non può leggere. Anche i dati del gruppo famiglia (i nomi delle persone e le scadenze che condividi con il gruppo) passano dal server cifrati, con una chiave che viaggia solo nell'invito (link o QR code): il server non può leggerli. Per riconoscerti se reinstalli l'app ed eviti di comparire due volte nel gruppo, l'app aggiunge ai dati cifrati un'impronta del telefono, diversa per ogni gruppo e da cui non si può risalire al telefono.</p>
+  <p>Se scegli di salvare il QR code del gruppo nella galleria (o nelle Foto dell'iPhone), ricorda che quell'immagine contiene la chiave del gruppo: chi la possiede può entrare nel gruppo. Quando rientri da uno screenshot del QR, l'immagine viene letta sul telefono e non viene conservata.</p>
+
+  <h2>Assistente</h2>
+  <p>L'assistente che trasforma una frase in promemoria usa solo l'intelligenza artificiale integrata nel telefono (Apple Intelligence o Gemini Nano): le frasi che scrivi non vengono inviate a nessun server.</p>
+
+  <h2>Segnalazioni e suggerimenti</h2>
+  <p>Se ci scrivi dal modulo dell'app, il testo (e lo screenshot, solo se scegli di allegarlo) arriva per email allo sviluppatore. Il testo resta anche nel nostro database per poter rispondere ai problemi; lo screenshot viene ridotto, privato dei metadati e non viene conservato sul server.</p>
+
+  <h2>Guida alle foto e screenshot</h2>
+  <p>Quando fotografi la pagina di un abbonamento (per esempio Netflix, Amazon Prime o Disney+), l'app legge sul telefono solo costo, piano e data di rinnovo. Le pagine indicate dalla guida mostrano già oscurati i dati della carta; lo screenshot non viene inviato a nessun server.</p>
+
+  <h2>Confronto delle offerte luce e gas</h2>
+  <p>L'app scarica dal nostro server l'elenco delle offerte, ricavato dai dati aperti del Portale Offerte luce e gas (ARERA – Acquirente Unico). Il confronto con il tuo contratto (prezzo, consumo, regione) avviene sul telefono: questi dati non vengono inviati a nessuno.</p>
+
+  <h2>Pagamenti</h2>
+  <p>L'app non gestisce pagamenti e non vede né salva dati di carte o conti. Il pulsante «Paga» apre il sito o l'app del gestore, il sito pagoPA, l'app IO o il servizio online di ACI: lì valgono le informative di quei servizi. I codici di un avviso pagoPA vengono copiati solo quando tocchi i pulsanti «Copia».</p>
+
+  <h2>Ricerca dalla targa (piano Pro)</h2>
+  <p>Se usi la ricerca dalla targa, e solo dopo che hai dato il consenso, la targa viene inviata tramite il nostro server a Openapi S.p.A., che restituisce i dati del veicolo (modello, potenza, anno di immatricolazione) e dell'assicurazione (compagnia e scadenza). Non conserviamo né la targa né i dati trovati: per applicare il limite di ricerche il server registra solo l'impronta non reversibile di un codice casuale del telefono e l'ora della ricerca. Puoi sempre inserire gli stessi dati a mano senza usare la ricerca.</p>
+
+  <h2>Backup su Google Drive (piano Pro, Android)</h2>
+  <p>Se lo attivi, accedi con il tuo account Google e autorizzi l'app a usare Google Drive con un permesso limitato (<code>drive.file</code>): l'app può vedere e modificare <b>solo i file che crea lei</b>, cioè i backup nella cartella «Ti ricordo io» del tuo Drive, e non ha accesso agli altri tuoi file. Il backup è cifrato sul telefono con la password che scegli, prima di essere caricato: né noi né Google possiamo leggerne il contenuto. La password resta solo sul telefono.</p>
+  <p>L'accesso a Drive avviene direttamente dal tuo telefono verso Google: i dati non passano dai nostri server e non riceviamo il tuo indirizzo email né altri dati del tuo account. I dati ricevuti da Google Drive servono solo a salvare e ritrovare i tuoi backup (anche dopo una reinstallazione dell'app); non li usiamo per altri scopi, non li trasferiamo a terzi e non li usiamo per pubblicità. L'uso e il trasferimento delle informazioni ricevute dalle API di Google rispettano le <a href="https://developers.google.com/terms/api-services-user-data-policy">Norme sui dati utente dei servizi API di Google</a>, compresi i requisiti di uso limitato.</p>
+  <p>I backup su Drive non aggiornati da più di un anno (per esempio quelli di una vecchia installazione) vengono spostati nel cestino del Drive, da cui puoi recuperarli per 30 giorni. Puoi revocare l'accesso in qualsiasi momento dal tuo account Google (Sicurezza › Le tue connessioni ad app e servizi di terze parti) o disattivare il backup dall'app.</p>
+  <p>Sul telefono l'app salva anche una copia dello stesso file cifrato in Documenti › Ti ricordo io, che resta se disinstalli l'app.</p>
+
+  <h2>Backup su iCloud Drive (piano Pro, iPhone)</h2>
+  <p>Su iPhone il backup cifrato con la tua password viene salvato nella cartella «Ti ricordo io» del tuo iCloud Drive, che gestisce Apple con il tuo Apple ID. Noi non lo vediamo. I backup non aggiornati da più di un anno vengono eliminati.</p>
+
+  <h2>Widget</h2>
+  <p>Il widget sulla schermata Home (piano Pro, Android) mostra le prossime scadenze. Per farlo l'app tiene sul telefono un breve elenco con titoli e date, nello spazio riservato all'app.</p>
+
+  <h2>Calendario</h2>
+  <p>Se attivi il salvataggio nel calendario, l'app crea eventi nel calendario del tuo telefono (Google Calendar o calendario iPhone). Puoi disattivarlo in qualsiasi momento dalle impostazioni.</p>
+
+  <h2>Consigli di risparmio</h2>
+  <p>Alcuni consigli contengono link a offerte di partner. Se apri un link, il sito del partner può registrare che arrivi da Ti ricordo io!. Non condividiamo con i partner le tue scadenze né altri dati personali.</p>
+
+  <h2>Pubblicità</h2>
+  <p>Nell'app non c'è pubblicità e non usiamo l'identificativo pubblicitario del telefono.</p>
+
+  <h2>Vendita dei dati</h2>
+  <p>Non vendiamo i tuoi dati a nessuno.</p>
+
+  <h2>Cancellare i tuoi dati</h2>
+  <p>Puoi cancellare tutto quando vuoi dall'app: Impostazioni › I tuoi dati › Elimina tutti i miei dati. Vengono cancellati i dati sul telefono, la copia cifrata sul nostro server e la tua presenza nei gruppi famiglia. I backup su Google Drive, iCloud Drive o nella cartella Documenti del telefono sono file tuoi e restano dove sono: puoi cancellarli da lì. Dettagli nella pagina <a href="https://alexssio07.github.io/TiRicordoIO-Web/elimina-dati/">Elimina i tuoi dati</a>.</p>
+
+  <h2>Contatti</h2>
+  <p>Per qualsiasi domanda scrivi a <a href="mailto:info@tiricordoio.it">info@tiricordoio.it</a>.</p>
+</main>
+</body>
+</html>

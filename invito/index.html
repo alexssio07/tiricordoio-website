@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invito – Ti ricordo io!</title>
+<!--
+  Pagina di invito ai gruppi di "Ti ricordo io!".
+  Il link è del tipo  https://<indirizzo>/invito/#g=<id>&k=<chiave>&n=<nome>
+  Tutto quello che sta dopo il # resta nel browser: il server che ospita la pagina non lo riceve mai.
+  La pagina lo legge e apre l'app con tiricordoio://invito?…  (gestito da MainActivity).
+-->
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #F4F2FA; color: #1B1530; display: flex; min-height: 100vh; align-items: center; justify-content: center; }
+  @media (prefers-color-scheme: dark) { body { background: #121019; color: #F2EFFA; } .card { background: #1E1A2B !important; } .nota { color: #B5AECB !important; } }
+  .card { background: #fff; border-radius: 24px; padding: 28px 24px; max-width: 420px; margin: 20px; text-align: center; }
+  .icona { font-size: 56px; }
+  h1 { font-size: 22px; margin: 12px 0 6px; }
+  p { font-size: 16px; line-height: 1.45; }
+  .nota { color: #6B6580; font-size: 14px; }
+  a.bottone { display: block; background: #1B1530; color: #fff; text-decoration: none; font-weight: 700;
+              padding: 16px; border-radius: 16px; margin: 20px 0 10px; font-size: 17px; }
+  @media (prefers-color-scheme: dark) { a.bottone { background: #2E2160; } }
+  .errore { display: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="icona" aria-hidden="true">👨‍👩‍👧</div>
+    <div id="invito">
+      <h1>Ti hanno invitato nel gruppo <span id="nome">famiglia</span></h1>
+      <p>Con <strong>Ti ricordo io!</strong> condividete scadenze e promemoria: documenti, bollo, bollette e abbonamenti.</p>
+      <a class="bottone" id="apri" href="#">Apri nell'app</a>
+      <p class="nota">Se non succede niente, l'app non è ancora installata: installala e poi tocca di nuovo il link dell'invito.</p>
+    </div>
+    <div class="errore" id="errore">
+      <h1>Invito non valido</h1>
+      <p class="nota">Il link è incompleto. Chiedi a chi ti ha invitato di mandartelo di nuovo.</p>
+    </div>
+  </main>
+<script>
+  (function () {
+    var parametri = new URLSearchParams(location.hash.slice(1));
+    var g = parametri.get("g"), k = parametri.get("k"), n = parametri.get("n") || "Famiglia";
+    if (!/^[0-9a-fA-F]{32}$/.test(g || "") || !/^[A-Za-z0-9_\-]{40,64}$/.test(k || "")) {
+      document.getElementById("invito").style.display = "none";
+      document.getElementById("errore").style.display = "block";
+      return;
+    }
+    document.getElementById("nome").textContent = "«" + n + "»";
+    var query = "g=" + g + "&k=" + k + "&n=" + encodeURIComponent(n);
+    var android = /Android/i.test(navigator.userAgent);
+    // Su Android "intent://" apre l'app da Chrome; altrove si prova direttamente lo schema dell'app
+    var link = android
+      ? "intent://invito?" + query + "#Intent;scheme=tiricordoio;package=it.tiricordoio.app;end"
+      : "tiricordoio://invito?" + query;
+    var bottone = document.getElementById("apri");
+    bottone.href = link;
+    // Prova ad aprire subito l'app; il pulsante resta per chi la apre dopo averla installata
+    setTimeout(function () { location.href = link; }, 300);
+  })();
+</script>
+</body>
+</html>

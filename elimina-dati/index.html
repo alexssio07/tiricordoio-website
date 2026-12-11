@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elimina i tuoi dati – Ti ricordo io!</title>
+<!--
+  Pagina di eliminazione dei dati di "Ti ricordo io!" (richiesta da Google Play: link nel modulo "Sicurezza dei dati").
+  Indirizzo: https://alexssio07.github.io/TiRicordoIO-Web/elimina-dati/
+  Il pulsante apre l'app con tiricordoio://elimina-dati (gestito da MainActivity), che chiede conferma prima di cancellare.
+  DA FARE prima della pubblicazione: sostituire EMAIL_CONTATTO con l'indirizzo di contatto scelto (anche nel mailto).
+-->
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #F4F2FA; color: #1B1530; display: flex; justify-content: center; }
+  @media (prefers-color-scheme: dark) { body { background: #121019; color: #F2EFFA; } .card { background: #1E1A2B !important; } .nota { color: #B5AECB !important; } }
+  .card { background: #fff; border-radius: 24px; padding: 28px 24px; max-width: 560px; margin: 20px; }
+  .icona { font-size: 56px; text-align: center; }
+  h1 { font-size: 24px; margin: 12px 0 6px; text-align: center; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { font-size: 16px; line-height: 1.5; }
+  .nota { color: #6B6580; font-size: 14px; }
+  a.bottone { display: block; background: #9A3412; color: #fff; text-decoration: none; font-weight: 700; text-align: center;
+              padding: 16px; border-radius: 16px; margin: 20px 0 10px; font-size: 17px; }
+  ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="icona" aria-hidden="true">🗑️</div>
+    <h1>Elimina i tuoi dati</h1>
+    <p><strong>Ti ricordo io!</strong> non chiede email né password: non c'è un account con il tuo nome.
+       Le scadenze sono salvate sul telefono, e sul nostro server c'è solo una copia <strong>cifrata</strong> che nessuno,
+       nemmeno noi, può leggere. Per questo l'eliminazione si fa dall'app, che ha la chiave per trovare la tua copia.</p>
+
+    <h2>Dall'app (consigliato)</h2>
+    <ol>
+      <li>Apri <strong>Ti ricordo io!</strong></li>
+      <li>Vai in <strong>Impostazioni › I tuoi dati</strong></li>
+      <li>Tocca <strong>Elimina tutti i miei dati</strong> e conferma</li>
+    </ol>
+    <a class="bottone" id="apri" href="tiricordoio://elimina-dati">Apri l'app ed elimina i dati</a>
+    <p class="nota">Il pulsante funziona sul telefono dove è installata l'app. Prima di cancellare, l'app chiede sempre conferma.</p>
+
+    <h2>Cosa viene cancellato</h2>
+    <ul>
+      <li>Scadenze, promemoria, contratti luce e gas, persone, medaglie e foto dei documenti sul telefono.</li>
+      <li>La copia cifrata dei tuoi dati sul nostro server, subito.</li>
+      <li>La chiave di ripristino salvata nel tuo account Google (o nel Portachiavi iCloud).</li>
+      <li>La tua presenza nei gruppi famiglia. Le scadenze che avevi già condiviso restano alle altre persone del gruppo,
+          perché sono anche loro.</li>
+      <li>Se lo scegli, gli eventi che l'app aveva messo nel calendario del telefono.</li>
+    </ul>
+
+    <h2>Cosa resta, e per quanto</h2>
+    <ul>
+      <li><strong>Segnalazioni</strong> di problemi e suggerimenti che ci hai mandato: il testo, la versione dell'app e il modello del telefono,
+          senza nome né indirizzo. Se vuoi cancellarle scrivici.</li>
+      <li><strong>Ricerche per targa</strong> (piano Pro): solo un codice anonimo del telefono e l'ora, per i limiti di utilizzo,
+          per massimo 12 mesi. La targa non viene mai salvata.</li>
+    </ul>
+
+    <h2>Hai già disinstallato l'app?</h2>
+    <p>Reinstallala sullo stesso telefono o con lo stesso account Google: l'app ritrova la chiave e ti propone di ripristinare i dati.
+       Scegli «No, ricomincio» oppure ripristina e poi usa <strong>Elimina tutti i miei dati</strong>.</p>
+    <p>Se hai conservato il <strong>codice di ripristino</strong>, puoi anche scriverci a
+       <a href="mailto:iltuttoinweb@gmail.com?subject=Ti%20ricordo%20io!%20-%20Eliminazione%20dati">EMAIL_CONTATTO</a>
+       indicandolo: cancelliamo la copia entro 30 giorni. Senza codice o app non possiamo sapere quale copia è la tua,
+       ma resta comunque cifrata e illeggibile.</p>
+  </main>
+<script>
+  // Su Android "intent://" apre l'app da Chrome in modo più affidabile dello schema diretto
+  if (/Android/i.test(navigator.userAgent))
+    document.getElementById("apri").href = "intent://elimina-dati#Intent;scheme=tiricordoio;package=it.tiricordoio.app;end";
+</script>
+</body>
+</html>

@@ -132,7 +132,7 @@
 
   /* come funziona: è davvero una sequenza */
   .how{background:var(--lilac)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s;list-style:none;margin:0;padding:0}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s;list-style:none;margin:0;padding:0}
   .steps li{position:relative;padding-top:84px}
   .steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--white);font-family:var(--display);font-weight:800;font-size:28px;display:grid;place-items:center}
   .steps li:last-child::before{background:var(--coral)}
@@ -208,6 +208,7 @@
   summary::after{content:"+";font-size:28px;line-height:.9;color:var(--coral);transition:rotate .2s}
   details[open] summary::after{rotate:45deg}
   details p{margin-top:12px;color:var(--ink-soft);max-width:62ch}
+  .faq-all{margin-top:28px}
 
   /* chiusura */
   .final{background:var(--coral);color:var(--white);text-align:left}
@@ -254,9 +255,22 @@
   .biz-feat li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:var(--ink-soft);font-size:16.5px}
   .biz-feat li b{color:var(--ink)}
   .biz-note{margin-top:24px;font-size:15px;color:var(--muted)}
+  .biz.custom{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  .biz.custom h3{font-size:clamp(26px,2.6vw,32px)}
+  .biz.custom p{color:var(--ink-soft);margin-top:12px}
+  .biz-mail{font-weight:600}
+  .biz-mail a{color:var(--coral)}
+  .biz-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .biz-form .full{grid-column:1/-1}
+  .biz-form label{display:grid;gap:6px;font-weight:600;font-size:16px}
+  .biz-form label em{font-style:normal;font-weight:400;color:var(--muted)}
+  .biz-form input,.biz-form textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--white);resize:vertical}
+  .biz-form input:focus,.biz-form textarea:focus{outline:none;border-color:var(--ink)}
+  .biz-form .btn{justify-content:center}
+  .biz-form small{color:var(--muted);font-size:14px}
   @media (max-width:960px){
     .flip .wrap{grid-template-columns:1fr}
-    .biz-top,.biz-plans,.biz-feat{grid-template-columns:1fr}
+    .biz-top,.biz-plans,.biz-feat,.biz.custom,.biz-form{grid-template-columns:1fr}
     .biz{padding:28px}
     .vs{font-size:15px}
     .vs th,.vs td{padding:12px 10px}
@@ -265,6 +279,9 @@
     .vs th:nth-child(2),.vs td:nth-child(2){display:none}
     .vs .c{white-space:normal;width:26%}
     .vs thead th{font-size:15px}
+  }
+  @media (max-width:1100px){
+    .steps{grid-template-columns:repeat(2,1fr);gap:40px}
   }
   @media (max-width:960px){
     .nav{display:none}
@@ -420,39 +437,44 @@
       </div>
 
       <div class="month" aria-label="Esempio di mese con le scadenze di una famiglia">
-        <div class="month-top"><strong>Un mese tipo</strong><span>6 scadenze, 0 sorprese</span></div>
+        <div class="month-top"><strong>Un mese tipo</strong><span>15 scadenze, 0 sorprese</span></div>
         <div class="grid7">
           <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div><div class="dow">Gio</div><div class="dow">Ven</div><div class="dow">Sab</div><div class="dow">Dom</div>
           <div class="day off"><span class="num">29</span></div>
           <div class="day off"><span class="num">30</span></div>
           <div class="day"><span class="num">1</span></div>
-          <div class="day"><span class="num">2</span></div>
+          <div class="day has" data-label="2"><span class="num">2</span><span class="chip c-sub">Rinnovo palestra</span></div>
           <div class="day has" data-label="3"><span class="num">3</span><span class="chip c-car">Bollo auto</span></div>
           <div class="day"><span class="num">4</span></div>
-          <div class="day"><span class="num">5</span></div>
+          <div class="day has" data-label="5"><span class="num">5</span><span class="chip c-home">Rata TARI</span></div>
           <div class="day"><span class="num">6</span></div>
           <div class="day"><span class="num">7</span></div>
           <div class="day has" data-label="8"><span class="num">8</span><span class="chip c-sub">Fine prova gratuita</span></div>
           <div class="day"><span class="num">9</span></div>
-          <div class="day"><span class="num">10</span></div>
+          <div class="day has" data-label="10"><span class="num">10</span><span class="chip c-car">Revisione moto</span></div>
           <div class="day"><span class="num">11</span></div>
           <div class="day has" data-label="12"><span class="num">12</span><span class="chip c-home">Bolletta luce</span></div>
           <div class="day"><span class="num">13</span></div>
           <div class="day"><span class="num">14</span></div>
           <div class="day has" data-label="15"><span class="num">15</span><span class="chip c-car">Cambio gomme</span></div>
           <div class="day"><span class="num">16</span></div>
-          <div class="day"><span class="num">17</span></div>
+          <div class="day has" data-label="17"><span class="num">17</span><span class="chip c-sub">Musica in streaming</span></div>
           <div class="day"><span class="num">18</span></div>
-          <div class="day"><span class="num">19</span></div>
+          <div class="day has" data-label="19"><span class="num">19</span><span class="chip c-doc">Patente di nonna Anna</span></div>
           <div class="day"><span class="num">20</span></div>
           <div class="day has" data-label="21"><span class="num">21</span><span class="chip c-doc">Carta d'identità di Marco</span></div>
           <div class="day"><span class="num">22</span></div>
-          <div class="day"><span class="num">23</span></div>
+          <div class="day has" data-label="23"><span class="num">23</span><span class="chip c-home">Bolletta gas</span></div>
           <div class="day"><span class="num">24</span></div>
           <div class="day"><span class="num">25</span></div>
-          <div class="day"><span class="num">26</span></div>
+          <div class="day has" data-label="26"><span class="num">26</span><span class="chip c-doc">Passaporto di Giulia</span></div>
           <div class="day"><span class="num">27</span></div>
           <div class="day has" data-label="28"><span class="num">28</span><span class="chip c-car">RC auto</span></div>
+          <div class="day"><span class="num">29</span></div>
+          <div class="day has" data-label="30"><span class="num">30</span><span class="chip c-home">Assicurazione casa</span></div>
+          <div class="day has" data-label="31"><span class="num">31</span><span class="chip c-sub">Spazio cloud</span></div>
+          <div class="day off"><span class="num">1</span></div>
+          <div class="day off"><span class="num">2</span></div>
         </div>
       </div>
       <div class="legend" aria-hidden="true">
@@ -468,13 +490,14 @@
   <section class="how" id="come-funziona" aria-labelledby="t-come">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="t-come">Tre passi, poi non ci pensi più</h2>
+        <h2 id="t-come">Quattro passi, poi non ci pensi più</h2>
         <p class="lead">Nessun modulo lungo, nessun account con email e password. Apri l'app e inizi.</p>
       </div>
       <ol class="steps">
         <li><h3>Aggiungi la scadenza</h3><p>Scegli il tipo (bollo, bolletta, documento, Carta europea della disabilità o contrassegno disabili, abbonamento, palestra, trattamento estetico…), metti la data e un nome che riconosci, tipo "Bollo della Panda". Per l'auto basta una foto del libretto: bollo, revisione e RC in un colpo solo, con le date già calcolate. Non sai cosa fotografare? La guida dell'app te lo mostra.</p></li>
         <li><h3>Scegli quando essere avvisato</h3><p>Un mese prima, una settimana prima, il giorno stesso. Se vuoi, la scadenza finisce anche nel tuo Google Calendar o nel calendario dell'iPhone.</p></li>
         <li><h3>Ricevi il promemoria</h3><p>Arriva al momento giusto, con il nome della scadenza. Quando hai pagato o rinnovato, la segni come fatta e ti guadagni una medaglia.</p></li>
+        <li><h3>Paga e non ci pensi più</h3><p>Dalla scadenza tocchi «Paga» e arrivi dritto al posto giusto: avviso pagoPA o app IO, area clienti del gestore, bollo online con ACI, F24 per l'IMU. Paghi, rispondi «Sì, pagato» e la scadenza dell'anno dopo è già pronta.</p></li>
       </ol>
     </div>
   </section>
@@ -605,28 +628,20 @@
         </article>
       </div>
 
-      <div class="biz" aria-labelledby="p-biz">
-        <div class="biz-top">
-          <div>
-            <h3 id="p-biz">Per aziende e professionisti</h3>
-            <p>Dallo studio di tre persone all'azienda di trecento: ognuno riceve sul telefono le sue scadenze, il responsabile vede tutto da un pannello web. Prezzi che crescono con il personale, non con le funzioni.</p>
-          </div>
-          <p>Visite mediche saltate, corsi scaduti, un mezzo senza revisione: per un'azienda una dimenticanza costa più di una mora. Ti ricordo io! Business le tiene in fila, con nomi e responsabili.</p>
+      <div class="biz custom" aria-labelledby="p-biz">
+        <div>
+          <h3 id="p-biz">Ti serve un piano su misura?</h3>
+          <p>Hai uno studio, un'azienda, una flotta di mezzi o un'associazione? Raccontaci di cosa hai bisogno e prepariamo un piano personalizzato per te.</p>
+          <p class="biz-mail">Oppure scrivici direttamente a <a href="mailto:info@tiricordoio.it?subject=Ti%20ricordo%20io!%20-%20Piano%20personalizzato">info@tiricordoio.it</a></p>
         </div>
-        <div class="biz-plans">
-          <article class="biz-plan"><h4>Team</h4><p class="who">fino a 10 persone</p><strong>9,99 € <small style="display:inline">al mese</small></strong><small>oppure 299 € una volta sola</small></article>
-          <article class="biz-plan hl"><h4>Azienda</h4><p class="who">fino a 30 persone</p><strong>24,99 € <small style="display:inline">al mese</small></strong><small>oppure 249 € all'anno, due mesi in regalo</small></article>
-          <article class="biz-plan"><h4>Azienda+</h4><p class="who">oltre 30 persone</p><strong>0,79 € <small style="display:inline">a persona al mese</small></strong><small>es. 50 persone: 39,50 € al mese · oltre 300 su misura</small></article>
-        </div>
-        <ul class="biz-feat">
-          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Scadenze e promemoria illimitati,</b> con più avvisi per ogni scadenza e a più persone insieme</span></li>
-          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Se nessuno la segna come fatta,</b> l'avviso sale al responsabile</span></li>
-          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Scadenze per dipendente:</b> visite mediche, corsi sulla sicurezza, patenti, certificazioni</span></li>
-          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Flotta aziendale:</b> bollo, revisione, RC e dati del mezzo dalla targa</span></li>
-          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Adempimenti dell'azienda:</b> DURC, polizze, contratti, manutenzioni</span></li>
-          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Pannello web e ruoli,</b> report, export in Excel e riepilogo settimanale per email</span></li>
-        </ul>
-        <p class="biz-note">Il piano Business è in sviluppo: <a href="mailto:info@tiricordoio.it?subject=Ti%20ricordo%20io!%20Business">scrivici</a> per provarlo tra i primi, con 30 giorni gratis.</p>
+        <form class="biz-form" id="bizForm" aria-label="Richiesta di un piano personalizzato">
+          <label>Nome<input name="nome" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label class="full"><span class="lbl">Azienda o attività <em>(facoltativo)</em></span><input name="azienda" autocomplete="organization"></label>
+          <label class="full">Di cosa hai bisogno?<textarea name="messaggio" rows="4" required placeholder="Es. 15 dipendenti, visite mediche e corsi sulla sicurezza, 4 furgoni"></textarea></label>
+          <button class="btn btn-coral full" type="submit">Invia la richiesta</button>
+          <small class="full">Il messaggio si apre già pronto nella tua app di posta: ti basta premere Invia.</small>
+        </form>
       </div>
     </div>
   </section>
@@ -650,33 +665,26 @@
     <div class="wrap">
       <div class="shield" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg></div>
       <div>
-        <h2 id="t-priv">Le tue scadenze sono affari tuoi</h2>
+        <h2 id="t-priv">I tuoi dati restano con te</h2>
         <p>Per usare l'app non ti chiediamo nome, email o numero di telefono. I tuoi dati non vengono venduti a nessuno. I consigli di risparmio sono offerte di partner scelti, e li vedi solo quando c'entrano con una tua scadenza. Il confronto delle offerte luce e gas lo fa il telefono: i dati del tuo contratto non escono dall'app.</p>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- FAQ (solo le più richieste: tutte le altre sono in faq.html) -->
   <section class="faq" id="domande" aria-labelledby="t-faq" style="padding-top:0">
     <div class="wrap">
-      <h2 id="t-faq">Domande frequenti</h2>
+      <div>
+        <h2 id="t-faq">Domande frequenti</h2>
+        <a class="btn btn-ghost faq-all" href="faq.html">Tutte le domande →</a>
+      </div>
       <div>
         <details><summary>Perché dovrei usarla se ho già il calendario?</summary><p>Il calendario ti avvisa di un evento che hai scritto tu. Ti ricordo io! sa quando scadono bollo e revisione, ti chiede se hai pagato, prepara la scadenza dell'anno dopo, la condivide con la famiglia, confronta la tua bolletta con le offerte del mercato e ti porta al pagamento. E se vuoi, mette lo stesso le scadenze nel tuo calendario.</p></details>
         <details><summary>È davvero gratis?</summary><p>Sì. Il piano Free non scade e ti permette di tenere fino a 20 scadenze attive. Paghi solo se vuoi il Pro.</p></details>
-        <details><summary>Come funziona la prova del Pro?</summary><p>Se vuoi, provi il Pro gratis per 30 giorni. La prova si attiva da Google Play e alla fine l'abbonamento si rinnova da solo, a meno che tu non lo disdica da Google Play (Pagamenti e abbonamenti › Abbonamenti). Non ti lasciamo sorprendere: appena attivi la prova, l'app crea da sola la scadenza «fine della prova gratuita» e ti avvisa 3 giorni e 1 giorno prima. Disdici o resta, decidi tu.</p></details>
-        <details><summary>Perché è nata quest'app?</summary><p>Per un'esigenza personale: chi la sviluppa cercava un modo semplice per non dimenticare più bollo, revisione, bollette e abbonamenti. Poi un sondaggio anonimo ci sta mostrando che non siamo gli unici a dimenticarle.</p></details>
-        <details><summary>Il bollo dal 2027 non si paga più?</summary><p>Non per tutti. Per il 2027 è prevista l'esenzione per una sola auto a persona, a benzina o gasolio (anche ibrida) fino a 80 kW, e per le moto. Chi ha un'auto più potente o una seconda auto continua a pagarlo, gli arretrati restano dovuti e non è detto che l'esenzione resti negli anni dopo. Ti ricordo io! continua ad avvisarti: se il tuo bollo è esente, puoi archiviare la scadenza o tenerla per controllare di nuovo l'anno dopo. Se lo devi pagare, dalla scheda del bollo arrivi in un tocco al pagamento online di ACI.</p></details>
         <details><summary>Se disinstallo l'app perdo le scadenze?</summary><p>No. L'app tiene da sola una copia cifrata delle tue scadenze e alla prima apertura dopo la reinstallazione te la propone. Con il Pro c'è anche il backup automatico su Google Drive (o iCloud Drive su iPhone) e, su Android, una copia nella cartella Documenti › Ti ricordo io del telefono: l'app li cerca da sola, ti serve solo la password che hai scelto. Nel gruppo famiglia rientri anche con lo screenshot del QR code.</p></details>
-        <details><summary>Quali documenti posso fotografare?</summary><p>Carta d'identità, patente, passaporto, Carta europea della disabilità (la tessera dell'INPS) e contrassegno disabili (CUDE, il «pass» per l'auto, che va rinnovato ogni 5 anni), oltre a bollette, avvisi pagoPA, libretto dell'auto e pagine degli abbonamenti. Dai documenti leggo solo il tipo e la data di scadenza: nessuna informazione sulla salute, e la foto non lascia il telefono.</p></details>
-        <details><summary>C'è anche per iPhone?</summary><p>Partiamo da Android. La versione per iPhone è la prossima tappa, e la annunceremo qui.</p></details>
-        <details><summary>Ti ricordo io! è un'app ufficiale di ACI o pagoPA?</summary><p>No. Ti ricordo io! non è affiliata a enti pubblici (ACI, PagoPA, Motorizzazione, Regioni, ARERA). Ti porta ai loro servizi ufficiali, come bollo.aci.it e checkout.pagopa.it, ma non li sostituisce.</p></details>
-        <details><summary>Come cancello i miei dati?</summary><p>Dall'app: Impostazioni › I tuoi dati › Elimina tutti i miei dati. Cancella tutto sul telefono e la copia cifrata sul nostro server. I backup su Google Drive, iCloud Drive o nella cartella del telefono sono file tuoi: se vuoi, li cancelli da lì. Trovi i dettagli nella pagina <a href="https://tiricordoio.it/elimina-dati/">Elimina i tuoi dati</a>.</p></details>
-        <details><summary>Perché non devo registrarmi con email e password?</summary><p>Perché per ricordarti una scadenza non serve sapere chi sei. Nel gruppo famiglia si entra con un QR code, e se cambi telefono le scadenze tornano da sole grazie a una copia cifrata che solo tu puoi aprire.</p></details>
         <details><summary>Posso pagare le bollette dall'app?</summary><p>L'app non incassa pagamenti: ti porta nel posto giusto. Per un avviso pagoPA copi il codice avviso e il codice fiscale dell'ente con un tocco e apri il sito pagoPA o l'app IO; per luce, gas e internet apri l'area clienti del tuo gestore; per il bollo il servizio online di ACI. Non vediamo e non salviamo mai carte o conti.</p></details>
-        <details><summary>Da dove vengono le offerte luce e gas?</summary><p>Dai dati aperti del Portale Offerte luce e gas (ARERA – Acquirente Unico), aggiornati ogni giorno. Il confronto è una stima della parte che cambia da un venditore all'altro (energia e quote fisse, IVA esclusa): rete, oneri e imposte sono quasi uguali per tutti. Ti ricordo io! non è collegata ad ARERA né ad Acquirente Unico.</p></details>
-        <details><summary>Come funziona la ricerca dalla targa?</summary><p>È una funzione del Pro: scrivi la targa e l'app propone modello, potenza e scadenza dell'assicurazione. La targa passa dal nostro server a un fornitore specializzato, Openapi, solo dopo che hai dato il consenso; non la conserviamo. La data dell'assicurazione comprende i 15 giorni di tolleranza previsti dalla legge: l'app ti avvisa prima, sulla scadenza vera.</p></details>
-        <details><summary>Cosa sono i consigli di risparmio?</summary><p>Quando si avvicina, per esempio, il rinnovo dell'assicurazione o la fine di un'offerta luce, l'app può suggerirti di confrontare le offerte. Sono link di partner: se attivi un'offerta, a te non costa nulla in più e aiuti l'app a restare gratuita. L'ordine delle offerte non cambia mai in base ai partner.</p></details>
-        <details><summary>Posso usarla per la mia azienda?</summary><p>Sì, con il piano Business, in sviluppo: Team fino a 10 persone, Azienda fino a 30, Azienda+ oltre 30 a 0,79 € a persona al mese. Scadenze e promemoria illimitati, avvisi al responsabile, flotta, visite mediche e corsi dei dipendenti, pannello web.</p></details>
+        <details><summary>Il bollo dal 2027 non si paga più?</summary><p>Non per tutti. Per il 2027 è prevista l'esenzione per una sola auto a persona, a benzina o gasolio (anche ibrida) fino a 80 kW, e per le moto. Chi ha un'auto più potente o una seconda auto continua a pagarlo, gli arretrati restano dovuti e non è detto che l'esenzione resti negli anni dopo. Ti ricordo io! continua ad avvisarti: se il tuo bollo è esente, puoi archiviare la scadenza o tenerla per controllare di nuovo l'anno dopo. Se lo devi pagare, dalla scheda del bollo arrivi in un tocco al pagamento online di ACI.</p></details>
+        <details><summary>C'è anche per iPhone?</summary><p>Partiamo da Android. La versione per iPhone è la prossima tappa, e la annunceremo qui.</p></details>
       </div>
     </div>
   </section>
@@ -700,7 +708,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Ti ricordo io!</span>
-    <span><a href="privacy.html">Privacy</a> &nbsp;&nbsp; <a href="mailto:info@tiricordoio.it">info@tiricordoio.it</a></span>
+    <span><a href="faq.html">Domande frequenti</a> &nbsp;&nbsp; <a href="privacy.html">Privacy</a> &nbsp;&nbsp; <a href="mailto:info@tiricordoio.it">info@tiricordoio.it</a></span>
   </div>
 </footer>
 
@@ -725,6 +733,14 @@
   }
   document.getElementById('calc').addEventListener('input', calc);
   calc();
+
+  // richiesta piano personalizzato: prepara l'email (sito statico, nessun server)
+  document.getElementById('bizForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Nome: ${f.get('nome')}\nEmail: ${f.get('email')}\nAzienda o attività: ${f.get('azienda') || '-'}\n\n${f.get('messaggio')}`;
+    location.href = 'mailto:info@tiricordoio.it?subject=' + encodeURIComponent('Ti ricordo io! - Piano personalizzato') + '&body=' + encodeURIComponent(body);
+  });
 </script>
 </body>
 </html>

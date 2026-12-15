@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domande frequenti · Ti ricordo io!</title>
+<meta name="description" content="Prezzi, privacy, bollo, bollette, pagamenti e gruppo famiglia: le risposte alle domande più comuni su Ti ricordo io!">
+<meta name="theme-color" content="#26215C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26215C;        /* indaco del marchio */
+    --ink-soft:#4A4580;
+    --coral:#FF6B5B;      /* il cerchio dell'icona */
+    --amber:#FFC94D;      /* la campanella */
+    --mint:#2EBF91;       /* "fatto" */
+    --lilac:#F4F3FA;
+    --line:#E3E1F2;
+    --muted:#6B6796;
+    --white:#FFFFFF;
+    --radius-lg:28px;
+    --radius-sm:12px;
+    --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--white);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em}
+  h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;max-width:16ch;text-wrap:balance}
+  h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  p{margin:0}
+  .lead{font-size:20px;color:var(--ink-soft);max-width:52ch}
+
+  /* ---------- barra superiore ---------- */
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-color:var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none}
+  .nav{display:flex;gap:28px;font-weight:600;font-size:16px}
+  .nav a{text-decoration:none;color:var(--ink-soft)}
+  .nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:17px;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;text-decoration:none;transition:transform .15s ease, background .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-coral{background:var(--coral);color:var(--white)}
+  .btn-coral:hover{background:#F2584A}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn-sm{padding:10px 18px;font-size:15px}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--white);overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:88px 96px}
+  .hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:800;letter-spacing:-.035em;max-width:12ch;text-wrap:balance}
+  .hero h1 .bell{display:inline-block;width:.78em;height:.78em;vertical-align:-.05em;margin-left:.08em;transform-origin:50% 8%}
+  .hero .lead{color:#CFCCEB;margin-top:24px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .hero .btn-ghost{color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+  .hero .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--white)}
+  .hero-note{margin-top:20px;font-size:15px;color:#A9A5D6}
+
+  /* telefono con notifiche */
+  .phone{position:relative;justify-self:center;width:340px;max-width:100%;aspect-ratio:9/18.5;border-radius:48px;background:#1B1745;padding:14px;box-shadow:0 0 0 2px #3A3478, 0 40px 80px rgba(0,0,0,.35)}
+  .screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#5B54C9 0%,#3A3392 55%,#26215C 100%);padding:58px 14px 14px}
+  .notch{position:absolute;top:12px;left:50%;translate:-50% 0;width:96px;height:26px;border-radius:20px;background:#120F33}
+  .clock{text-align:center;color:var(--white);font-family:var(--display);font-weight:500;font-size:64px;line-height:1;letter-spacing:-.03em}
+  .date{text-align:center;color:#D9D6FF;font-size:14px;font-weight:600;margin-top:6px;margin-bottom:22px}
+  .notif{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:0 8px 20px rgba(18,15,51,.25)}
+  .notif .app{width:38px;height:38px;border-radius:10px;background:var(--coral);display:grid;place-items:center}
+  .notif b{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+  .notif b span{font-weight:500}
+  .notif p{font-size:14.5px;line-height:1.35;font-weight:600;margin-top:2px}
+  .notif.is-urgent{box-shadow:0 0 0 2px var(--amber),0 8px 20px rgba(18,15,51,.25)}
+
+  /* unico momento animato: le notifiche arrivano una dopo l'altra */
+  @media (prefers-reduced-motion:no-preference){
+    .notif{opacity:0;transform:translateY(-18px) scale(.97);animation:drop .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+    .notif:nth-of-type(1){animation-delay:.5s}
+    .notif:nth-of-type(2){animation-delay:1.3s}
+    .notif:nth-of-type(3){animation-delay:2.1s}
+    .notif:nth-of-type(4){animation-delay:2.9s}
+    .hero h1 .bell{animation:ring 1s ease-in-out 3.6s 1}
+  }
+  @keyframes drop{to{opacity:1;transform:none}}
+  @keyframes ring{0%,100%{rotate:0deg}15%{rotate:16deg}30%{rotate:-14deg}45%{rotate:10deg}60%{rotate:-6deg}75%{rotate:3deg}}
+
+  /* ---------- sezioni ---------- */
+  section{padding-block:112px}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+  .section-head .lead{justify-self:end}
+
+  /* quanto costa dimenticare (dati del sondaggio) */
+  .cost{background:var(--lilac)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .stat{background:var(--white);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--line)}
+  .stat strong{display:block;font-family:var(--display);font-size:clamp(38px,4.4vw,56px);white-space:nowrap;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--coral)}
+  .stat p{margin-top:12px;color:var(--ink-soft);font-size:17px}
+  .stat.dark{background:var(--ink);border-color:var(--ink)}
+  .stat.dark strong{color:var(--amber)}
+  .stat.dark p{color:#CFCCEB}
+  .forgot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:17px;color:var(--ink-soft)}
+  .forgot .chip{display:inline-block;margin:0}
+  .source{margin-top:20px;font-size:14px;color:var(--muted);max-width:80ch}
+
+  /* calendario: cosa ricorda */
+  .month{border:2px solid var(--ink);border-radius:var(--radius-lg);overflow:hidden;background:var(--white)}
+  .month-top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:var(--ink);color:var(--white)}
+  .month-top strong{font-family:var(--display);font-size:24px;font-weight:700}
+  .month-top span{font-size:15px;color:#CFCCEB}
+  .grid7{display:grid;grid-template-columns:repeat(7,1fr)}
+  .dow{padding:10px 12px;font-size:14px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line)}
+  .day{min-height:112px;padding:10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted);position:relative}
+  .day:nth-child(7n){border-right:0}
+  .day.off{color:#C2BFDD;background:#FBFAFE}
+  .chip{display:block;margin-top:8px;padding:6px 9px;border-radius:9px;font-size:13.5px;line-height:1.25;font-weight:700;color:var(--ink)}
+  .c-car{background:#FFE2DE}
+  .c-home{background:#FFF1CC}
+  .c-doc{background:#DDF5EC}
+  .c-sub{background:#E4E2FF}
+  .legend{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;font-size:16px;color:var(--ink-soft)}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+
+  /* come funziona: è davvero una sequenza */
+  .how{background:var(--lilac)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s;list-style:none;margin:0;padding:0}
+  .steps li{position:relative;padding-top:84px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--white);font-family:var(--display);font-weight:800;font-size:28px;display:grid;place-items:center}
+  .steps li:last-child::before{background:var(--coral)}
+  .steps h3{margin-bottom:10px}
+  .steps p{color:var(--ink-soft)}
+
+  /* famiglia */
+  .family .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+  .family-card{background:var(--ink);color:var(--white);border-radius:var(--radius-lg);padding:32px}
+  .member{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .member:last-of-type{border-bottom:0}
+  .avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;color:var(--ink)}
+  .member small{display:block;color:#A9A5D6;font-size:14px}
+  .member .tag{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);white-space:nowrap}
+  .member .tag.soon{background:var(--amber);color:var(--ink)}
+  .points{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:18px}
+  .points li{display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:17px;color:var(--ink-soft)}
+  .points li b{color:var(--ink)}
+  .tick{width:28px;height:28px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin-top:1px}
+
+  /* abbonamenti: calcolatore */
+  .subs{background:var(--lilac)}
+  .subs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .calc{background:var(--white);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--line)}
+  .calc-row{display:grid;grid-template-columns:auto 1fr 120px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .calc-row:last-of-type{border-bottom:0}
+  .calc-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--coral);cursor:pointer}
+  .calc-row label{font-weight:600;cursor:pointer}
+  .price{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--white)}
+  .price input{width:100%;border:0;font:inherit;font-weight:600;color:var(--ink);text-align:right;background:transparent;-moz-appearance:textfield}
+  .price input::-webkit-outer-spin-button,.price input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .price:focus-within{border-color:var(--ink)}
+  .calc-row.off label,.calc-row.off .price{opacity:.4}
+  .total{margin-top:20px;padding:20px;border-radius:18px;background:var(--ink);color:var(--white);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+  .total strong{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:-.02em}
+  .total span{color:#CFCCEB;font-size:16px}
+  .calc small{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+
+  /* prezzi */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{border-radius:var(--radius-lg);padding:32px;border:2px solid var(--line);display:flex;flex-direction:column}
+  .plan.pro{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .plan h3{font-size:26px}
+  .plan .amount{font-family:var(--display);font-weight:800;font-size:48px;letter-spacing:-.03em;margin-top:14px;line-height:1}
+  .plan .amount small{font-size:18px;font-weight:600;letter-spacing:0}
+  .plan .alt{font-size:15px;color:var(--muted);margin-top:8px;min-height:24px}
+  .plan.pro .alt{color:#CFCCEB}
+  .plan.pro .amount{color:var(--amber)}
+  .plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:16.5px;flex:1;align-content:start}
+  .plan li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+  .plan li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .plan .btn{justify-content:center}
+  .plan.pro .btn-ghost{color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+  .badge{align-self:flex-start;background:var(--amber);color:var(--ink);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  .business{margin-top:20px;border-radius:var(--radius-lg);background:var(--lilac);padding:32px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;align-items:center}
+  .business p{color:var(--ink-soft);margin-top:8px}
+  .biz-price{border-left:2px solid var(--line);padding-left:28px}
+  .biz-price strong{font-family:var(--display);font-size:34px;font-weight:800;display:block;line-height:1.1}
+  .biz-price span{color:var(--muted);font-size:15px}
+
+  /* privacy */
+  .privacy .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--white);border:2px solid var(--ink);border-radius:var(--radius-lg);padding:48px}
+  .shield{width:96px;height:96px;border-radius:50%;background:var(--mint);display:grid;place-items:center}
+  .privacy h2{font-size:clamp(28px,3.4vw,40px);max-width:none}
+  .privacy p{margin-top:12px;color:var(--ink-soft);max-width:64ch}
+
+  /* faq */
+  .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-family:var(--display);font-size:21px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:28px;line-height:.9;color:var(--coral);transition:rotate .2s}
+  details[open] summary::after{rotate:45deg}
+  details p{margin-top:12px;color:var(--ink-soft);max-width:62ch}
+  .faq-all{margin-top:28px}
+
+  /* chiusura */
+  .final{background:var(--coral);color:var(--white);text-align:left}
+  .final .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+  .final h2{max-width:18ch;text-wrap:balance}
+  .final .btn{background:var(--ink);color:var(--white)}
+  .final .btn:hover{background:#1B1745}
+  .final p{margin-top:16px;font-size:19px;color:#FFE9E6}
+
+  footer{background:var(--ink);color:#A9A5D6;font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:36px}
+  footer a{color:#CFCCEB}
+
+  /* ---------- responsive ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Confronto con i metodi di sempre */
+  .vs{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;font-size:17px}
+  .vs th,.vs td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  .vs tr:last-child td{border-bottom:0}
+  .vs thead th{font-family:var(--display);font-size:18px;background:var(--lilac)}
+  .vs thead th.us{background:var(--ink);color:var(--white)}
+  .vs td.us{background:#FBFAFF;font-weight:700;color:var(--ink)}
+  .vs td{color:var(--ink-soft)}
+  .vs .c{text-align:center;white-space:nowrap}
+  .yes{color:var(--mint);font-weight:800}
+  .no{color:#B9B6D6;font-weight:800}
+  .part{color:var(--muted);font-size:14.5px}
+  .motto{margin-top:28px;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.02em;color:var(--ink);max-width:36ch}
+  .motto span{color:var(--coral)}
+  .hero-new{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;background:var(--amber);color:var(--ink);font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;text-decoration:none}
+  .flip .wrap{grid-template-columns:1.1fr .9fr}
+  /* Aziende */
+  .biz{margin-top:20px;border-radius:var(--radius-lg);background:var(--lilac);padding:40px}
+  .biz-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:28px}
+  .biz-top p{color:var(--ink-soft);margin-top:10px}
+  .biz-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .biz-plan{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .biz-plan.hl{border:2px solid var(--ink)}
+  .biz-plan h4{font-family:var(--display);font-size:22px;margin:0}
+  .biz-plan .who{color:var(--muted);font-size:15px;margin-top:4px}
+  .biz-plan strong{display:block;font-family:var(--display);font-size:32px;font-weight:800;line-height:1.1;margin-top:14px}
+  .biz-plan small{display:block;color:var(--muted);font-size:14.5px;margin-top:6px}
+  .biz-feat{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+  .biz-feat li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:var(--ink-soft);font-size:16.5px}
+  .biz-feat li b{color:var(--ink)}
+  .biz-note{margin-top:24px;font-size:15px;color:var(--muted)}
+  .biz.custom{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  .biz.custom h3{font-size:clamp(26px,2.6vw,32px)}
+  .biz.custom p{color:var(--ink-soft);margin-top:12px}
+  .biz-mail{font-weight:600}
+  .biz-mail a{color:var(--coral)}
+  .biz-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .biz-form .full{grid-column:1/-1}
+  .biz-form label{display:grid;gap:6px;font-weight:600;font-size:16px}
+  .biz-form label span{font-weight:400;color:var(--muted)}
+  .biz-form input,.biz-form textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--white);resize:vertical}
+  .biz-form input:focus,.biz-form textarea:focus{outline:none;border-color:var(--ink)}
+  .biz-form .btn{justify-content:center}
+  .biz-form small{color:var(--muted);font-size:14px}
+  @media (max-width:960px){
+    .flip .wrap{grid-template-columns:1fr}
+    .biz-top,.biz-plans,.biz-feat,.biz.custom,.biz-form{grid-template-columns:1fr}
+    .biz{padding:28px}
+    .vs{font-size:15px}
+    .vs th,.vs td{padding:12px 10px}
+  }
+  @media (max-width:720px){
+    .vs th:nth-child(2),.vs td:nth-child(2){display:none}
+    .vs .c{white-space:normal;width:26%}
+    .vs thead th{font-size:15px}
+  }
+  @media (max-width:1100px){
+    .steps{grid-template-columns:repeat(2,1fr);gap:40px}
+  }
+  @media (max-width:960px){
+    .nav{display:none}
+    .hero .wrap,.family .wrap,.subs .wrap,.faq .wrap,.section-head{grid-template-columns:1fr}
+    .section-head .lead{justify-self:start}
+    .hero .wrap{padding-block:56px 72px}
+    .plans{grid-template-columns:1fr}
+    .business{grid-template-columns:1fr}
+    .biz-price{border-left:0;padding-left:0;border-top:2px solid var(--line);padding-top:20px}
+    .steps{grid-template-columns:1fr;gap:32px}
+    section{padding-block:80px}
+  }
+  @media (max-width:720px){
+    body{font-size:17px}
+    .grid7 .dow:nth-child(n),.grid7 .day.off{display:none}
+    .grid7{grid-template-columns:1fr}
+    .day{min-height:0;display:none;border-right:0}
+    .day.has{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px}
+    .day.has .chip{margin-top:0}
+    .day.has::before{content:attr(data-label);font-weight:700;color:var(--ink)}
+    .day.has .num{display:none}
+    .privacy .wrap{grid-template-columns:1fr;padding:32px}
+    .stats{grid-template-columns:1fr}
+    .phone{width:320px;aspect-ratio:auto}
+    .screen{height:auto;padding-bottom:20px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  .faq-page{padding-block:72px 112px}
+  .faq-page .intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:end;margin-bottom:56px}
+  .faq-page h1{font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:-.03em}
+  .faq-group{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;margin-top:48px}
+  .faq-group h2{font-size:clamp(24px,2.6vw,30px);position:sticky;top:96px;align-self:start}
+  .faq-contact{margin-top:72px;background:var(--lilac);border-radius:var(--radius-lg);padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .faq-contact h2{font-size:clamp(24px,2.6vw,30px);max-width:none}
+  .faq-contact p{color:var(--ink-soft);margin-top:6px}
+  @media (max-width:960px){.faq-page .intro,.faq-group{grid-template-columns:1fr;gap:20px}.faq-group h2{position:static}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Ti ricordo io!, torna all'inizio">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FF6B5B"/><rect x="17" y="19" width="30" height="27" rx="5" fill="#fff"/><rect x="22" y="14" width="4" height="9" rx="2" fill="#fff"/><rect x="38" y="14" width="4" height="9" rx="2" fill="#fff"/><path d="M24 33l6 6 11-12" fill="none" stroke="#FF6B5B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="10" fill="#FFC94D"/><path d="M46 17h8l-1.3-1.8V12a2.7 2.7 0 0 0-5.4 0v3.2z" fill="#26215C"/></svg>
+      Ti ricordo io!
+    </a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="index.html#quanto-costa">Quanto costa</a>
+      <a href="index.html#perche">Perché</a>
+      <a href="index.html#scadenze">Scadenze</a>
+      <a href="index.html#famiglia">Famiglia</a>
+      <a href="index.html#bollette">Bollette</a>
+      <a href="index.html#abbonamenti">Abbonamenti</a>
+      <a href="index.html#prezzi">Prezzi</a>
+      <a href="faq.html" aria-current="page" style="color:var(--ink)">Domande</a>
+    </nav>
+    <a class="btn btn-coral btn-sm" href="index.html#scarica">Scarica l'app</a>
+  </div>
+</header>
+
+<main class="faq-page">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Domande frequenti</h1>
+      <p class="lead">Tutto quello che ci chiedono più spesso su Ti ricordo io!: prezzi, privacy, auto, bollette e pagamenti.</p>
+    </div>
+    <div class="faq-group">
+      <h2>Iniziare</h2>
+      <div>
+        <details><summary>Perché dovrei usarla se ho già il calendario?</summary><p>Il calendario ti avvisa di un evento che hai scritto tu. Ti ricordo io! sa quando scadono bollo e revisione, ti chiede se hai pagato, prepara la scadenza dell'anno dopo, la condivide con la famiglia, confronta la tua bolletta con le offerte del mercato e ti porta al pagamento. E se vuoi, mette lo stesso le scadenze nel tuo calendario.</p></details>
+        <details><summary>Perché è nata quest'app?</summary><p>Per un'esigenza personale: chi la sviluppa cercava un modo semplice per non dimenticare più bollo, revisione, bollette e abbonamenti. Poi un sondaggio anonimo ci sta mostrando che non siamo gli unici a dimenticarle.</p></details>
+        <details><summary>C'è anche per iPhone?</summary><p>Partiamo da Android. La versione per iPhone è la prossima tappa, e la annunceremo qui.</p></details>
+        <details><summary>Ti ricordo io! è un'app ufficiale di ACI o pagoPA?</summary><p>No. Ti ricordo io! non è affiliata a enti pubblici (ACI, PagoPA, Motorizzazione, Regioni, ARERA). Ti porta ai loro servizi ufficiali, come bollo.aci.it e checkout.pagopa.it, ma non li sostituisce.</p></details>
+      </div>
+    </div>
+    <div class="faq-group">
+      <h2>Prezzi e piani</h2>
+      <div>
+        <details><summary>È davvero gratis?</summary><p>Sì. Il piano Free non scade e ti permette di tenere fino a 20 scadenze attive. Paghi solo se vuoi il Pro.</p></details>
+        <details><summary>Come funziona la prova del Pro?</summary><p>Se vuoi, provi il Pro gratis per 30 giorni. La prova si attiva da Google Play e alla fine l'abbonamento si rinnova da solo, a meno che tu non lo disdica da Google Play (Pagamenti e abbonamenti › Abbonamenti). Non ti lasciamo sorprendere: appena attivi la prova, l'app crea da sola la scadenza «fine della prova gratuita» e ti avvisa 3 giorni e 1 giorno prima. Disdici o resta, decidi tu.</p></details>
+        <details><summary>Cosa sono i consigli di risparmio?</summary><p>Quando si avvicina, per esempio, il rinnovo dell'assicurazione o la fine di un'offerta luce, l'app può suggerirti di confrontare le offerte. Sono link di partner: se attivi un'offerta, a te non costa nulla in più e aiuti l'app a restare gratuita. L'ordine delle offerte non cambia mai in base ai partner.</p></details>
+        <details><summary>Posso usarla per la mia azienda?</summary><p>Sì. Per studi, aziende, flotte di mezzi e associazioni prepariamo un piano personalizzato: scadenze per ogni dipendente (visite mediche, corsi sulla sicurezza, patenti), adempimenti dell'azienda e mezzi aziendali. <a href="index.html#prezzi">Compila il modulo</a> oppure scrivici a <a href="mailto:info@tiricordoio.it?subject=Ti%20ricordo%20io!%20-%20Piano%20personalizzato">info@tiricordoio.it</a>.</p></details>
+      </div>
+    </div>
+    <div class="faq-group">
+      <h2>Auto e documenti</h2>
+      <div>
+        <details><summary>Il bollo dal 2027 non si paga più?</summary><p>Non per tutti. Per il 2027 è prevista l'esenzione per una sola auto a persona, a benzina o gasolio (anche ibrida) fino a 80 kW, e per le moto. Chi ha un'auto più potente o una seconda auto continua a pagarlo, gli arretrati restano dovuti e non è detto che l'esenzione resti negli anni dopo. Ti ricordo io! continua ad avvisarti: se il tuo bollo è esente, puoi archiviare la scadenza o tenerla per controllare di nuovo l'anno dopo. Se lo devi pagare, dalla scheda del bollo arrivi in un tocco al pagamento online di ACI.</p></details>
+        <details><summary>Come funziona la ricerca dalla targa?</summary><p>È una funzione del Pro: scrivi la targa e l'app propone modello, potenza e scadenza dell'assicurazione. La targa passa dal nostro server a un fornitore specializzato, Openapi, solo dopo che hai dato il consenso; non la conserviamo. La data dell'assicurazione comprende i 15 giorni di tolleranza previsti dalla legge: l'app ti avvisa prima, sulla scadenza vera.</p></details>
+        <details><summary>Quali documenti posso fotografare?</summary><p>Carta d'identità, patente, passaporto, Carta europea della disabilità (la tessera dell'INPS) e contrassegno disabili (CUDE, il «pass» per l'auto, che va rinnovato ogni 5 anni), oltre a bollette, avvisi pagoPA, libretto dell'auto e pagine degli abbonamenti. Dai documenti leggo solo il tipo e la data di scadenza: nessuna informazione sulla salute, e la foto non lascia il telefono.</p></details>
+      </div>
+    </div>
+    <div class="faq-group">
+      <h2>Bollette e pagamenti</h2>
+      <div>
+        <details><summary>Posso pagare le bollette dall'app?</summary><p>L'app non incassa pagamenti: ti porta nel posto giusto. Per un avviso pagoPA copi il codice avviso e il codice fiscale dell'ente con un tocco e apri il sito pagoPA o l'app IO; per luce, gas e internet apri l'area clienti del tuo gestore; per il bollo il servizio online di ACI. Non vediamo e non salviamo mai carte o conti.</p></details>
+        <details><summary>Da dove vengono le offerte luce e gas?</summary><p>Dai dati aperti del Portale Offerte luce e gas (ARERA – Acquirente Unico), aggiornati ogni giorno. Il confronto è una stima della parte che cambia da un venditore all'altro (energia e quote fisse, IVA esclusa): rete, oneri e imposte sono quasi uguali per tutti. Ti ricordo io! non è collegata ad ARERA né ad Acquirente Unico.</p></details>
+      </div>
+    </div>
+    <div class="faq-group">
+      <h2>Dati e privacy</h2>
+      <div>
+        <details><summary>Perché non devo registrarmi con email e password?</summary><p>Perché per ricordarti una scadenza non serve sapere chi sei. Nel gruppo famiglia si entra con un QR code, e se cambi telefono le scadenze tornano da sole grazie a una copia cifrata che solo tu puoi aprire.</p></details>
+        <details><summary>Se disinstallo l'app perdo le scadenze?</summary><p>No. L'app tiene da sola una copia cifrata delle tue scadenze e alla prima apertura dopo la reinstallazione te la propone. Con il Pro c'è anche il backup automatico su Google Drive (o iCloud Drive su iPhone) e, su Android, una copia nella cartella Documenti › Ti ricordo io del telefono: l'app li cerca da sola, ti serve solo la password che hai scelto. Nel gruppo famiglia rientri anche con lo screenshot del QR code.</p></details>
+        <details><summary>Come cancello i miei dati?</summary><p>Dall'app: Impostazioni › I tuoi dati › Elimina tutti i miei dati. Cancella tutto sul telefono e la copia cifrata sul nostro server. I backup su Google Drive, iCloud Drive o nella cartella del telefono sono file tuoi: se vuoi, li cancelli da lì. Trovi i dettagli nella pagina <a href="https://tiricordoio.it/elimina-dati/">Elimina i tuoi dati</a>.</p></details>
+      </div>
+    </div>
+
+    <div class="faq-contact">
+      <div>
+        <h2>Non hai trovato la risposta?</h2>
+        <p>Scrivici, ti rispondiamo noi.</p>
+      </div>
+      <a class="btn btn-coral" href="mailto:info@tiricordoio.it?subject=Ti%20ricordo%20io!%20-%20Domanda">info@tiricordoio.it</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ti ricordo io!</span>
+    <span><a href="faq.html">Domande frequenti</a> &nbsp;&nbsp; <a href="privacy.html">Privacy</a> &nbsp;&nbsp; <a href="mailto:info@tiricordoio.it">info@tiricordoio.it</a></span>
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('top');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+</script>
+</body>
+</html>

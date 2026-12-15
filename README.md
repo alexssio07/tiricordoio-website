@@ -36,6 +36,18 @@ Questo repository contiene il sito di presentazione dell'app.
   <img src="screenshots/mobile-hero.png" alt="Il sito da smartphone" width="280">
 </p>
 
+## L'app
+
+<p align="center">
+  <img src="screenshots/app-home.jpg" alt="Home con la prossima scadenza" width="200">
+  <img src="screenshots/app-scansiona.jpg" alt="Scansione del documento" width="200">
+  <img src="screenshots/app-famiglia.jpg" alt="Gruppo famiglia" width="200">
+</p>
+<p align="center">
+  <img src="screenshots/app-bollette.jpg" alt="Bollette luce e gas" width="200">
+  <img src="screenshots/app-medaglie.jpg" alt="Medaglie" width="200">
+</p>
+
 ## Disponibilità
 
 - **Android:** in pubblicazione su Google Play.
@@ -43,14 +55,14 @@ Questo repository contiene il sito di presentazione dell'app.
 
 ## Tecnologie
 
-**Sito web**
+**Sito web (questo repository)**
 
 - HTML5, CSS3, JavaScript (sito statico, senza framework)
 - Cloudflare Workers (hosting dei file statici)
 
 **App**
 
-- [DA COMPLETARE: linguaggio e framework dell'app]
+- C# e .NET MAUI
 - IA sul dispositivo (Gemini Nano / Apple Intelligence) e lettura del testo dalle foto direttamente sul telefono
 - Archivio locale cifrato, copia cifrata su Cloudflare e backup su Google Drive
 - Google Play Billing per gli abbonamenti

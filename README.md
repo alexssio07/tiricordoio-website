@@ -1,35 +1,61 @@
-# Ti ricordo io! — Landing page
+<p align="center">
+  <img src="favicon.png" alt="Ti ricordo io!" width="96">
+</p>
 
-Sito statico (HTML + CSS + un po' di JavaScript), nessun build necessario.
+<h1 align="center">Ti ricordo io!</h1>
 
-## File
+<p align="center">
+  <strong>L'app che ricorda le scadenze di tutta la famiglia.</strong><br>
+  <a href="https://www.tiricordoio.it/">www.tiricordoio.it</a>
+</p>
 
-- `index.html` — la landing page
-- `privacy.html` — informativa privacy (bozza: falla rivedere prima del lancio; il Play Store chiede un link a una privacy policy).
-  Dal 10 dicembre 2026 nomina Openapi S.p.A. per la ricerca dalla targa: prima di attivarla con i dati veri serve l'accordo sul trattamento dei dati (DPA) con Openapi.
-- `favicon.svg` — icona del sito (calendario con campanella)
+---
 
-## Prima di pubblicare
+Bollo, assicurazione, revisione, bollette, documenti e abbonamenti: le inserisci una volta e **Ti ricordo io!** ti avvisa al momento giusto. Per te e per tutta la famiglia.
 
-1. In `index.html` cerca `id="playLink"` e metti il link Google Play al posto di `#`.
-   Anche i pulsanti che puntano a `#scarica` portano lì.
-2. Sostituisci `info@tiricordoio.it` (in `index.html` e `privacy.html`) con la tua email vera.
+Questo repository contiene il sito di presentazione dell'app.
 
-## Come pubblicarlo gratis
+![Home del sito](screenshots/desktop-hero.png)
 
-### GitHub Pages
-1. Crea un repository (es. `tiricordoio-sito`) e carica questi file nella radice.
-2. Settings → Pages → Source: "Deploy from a branch", branch `main`, cartella `/ (root)`.
-3. Dopo un paio di minuti il sito è su `https://<tuo-utente>.github.io/tiricordoio-sito/`.
+## Cosa fa l'app
 
-### Netlify (ancora più veloce)
-1. Vai su app.netlify.com/drop.
-2. Trascina questa cartella nella pagina: il sito è online con un indirizzo `*.netlify.app`.
+- **Tutte le scadenze in un posto solo:** auto (bollo, RC, revisione), documenti, bollette, abbonamenti, palestra e molto altro.
+- **Promemoria quando vuoi tu:** un mese prima, una settimana prima o il giorno stesso, anche nel tuo Google Calendar o nel calendario dell'iPhone.
+- **Foto del documento:** per l'auto basta una foto del libretto e le date si calcolano da sole. Il testo viene letto sul telefono, senza inviare la foto a nessun server.
+- **Assistente intelligente:** scrivi una frase e diventa un promemoria, grazie all'IA integrata nel telefono.
+- **Gruppo famiglia:** un'unica lista condivisa, ognuno vede e aggiunge le scadenze di casa.
+- **Bollette e offerte:** quando sta per finire il prezzo bloccato di luce o gas, l'app confronta la tua bolletta con le offerte pubbliche del mercato.
+- **Abbonamenti sotto controllo:** quanto spendi ogni mese e ogni anno.
+- **Privacy prima di tutto:** nessun account con email e password, dati cifrati sul telefono.
 
-### Dominio tuo (opzionale)
-Compra un dominio (es. `tiricordoio.it`) e collegalo da GitHub Pages o Netlify (sezione "Custom domain").
+| Come funziona | Bollette e offerte |
+| --- | --- |
+| ![Come funziona](screenshots/desktop-come-funziona.png) | ![Bollette](screenshots/desktop-bollette.png) |
 
-## Aggiornamenti
+<p align="center">
+  <img src="screenshots/mobile-hero.png" alt="Il sito da smartphone" width="280">
+</p>
 
-- 10 dic 2026: sezione «Bollette» (confronto con le offerte del Portale Offerte e pulsante «Paga»), nuove voci nei piani Free e Pro (offerte, pagamenti, dati dalla targa), tre domande frequenti nuove, informativa privacy con guida foto, offerte, pagamenti e ricerca dalla targa. Allineato all'app 0.31.
-- 10 dic 2026 (2): sezione «Hai già il tuo metodo?» con tabella memoria / calendario / app e slogan; etichetta «Novità» nell'apertura verso le offerte luce e gas; sezione Bollette spostata dopo «Come funziona» con il titolo «La tua bolletta contro tutte le offerte del mercato»; piani Business Team (10 persone), Azienda (30), Azienda+ (oltre 30, a persona), indicati come «in sviluppo»; nuova domanda sul calendario.
+## Disponibilità
+
+- **Android:** in pubblicazione su Google Play.
+- **iPhone:** è la prossima tappa.
+
+## Tecnologie
+
+**Sito web**
+
+- HTML5, CSS3, JavaScript (sito statico, senza framework)
+- Cloudflare Workers (hosting dei file statici)
+
+**App**
+
+- [DA COMPLETARE: linguaggio e framework dell'app]
+- IA sul dispositivo (Gemini Nano / Apple Intelligence) e lettura del testo dalle foto direttamente sul telefono
+- Archivio locale cifrato, copia cifrata su Cloudflare e backup su Google Drive
+- Google Play Billing per gli abbonamenti
+- Openapi per i dati del veicolo dalla targa
+
+---
+
+<p align="center"><strong>By Claude AI</strong></p>
